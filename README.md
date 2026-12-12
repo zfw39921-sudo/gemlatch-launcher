@@ -31,7 +31,9 @@
 3. 点 **「+ 添加文件夹」** 选择需要交由 Gemini 访问的项目目录（勾选 **「协同读写」** 即自动开放多目录读写）。
 4. 点 **「启动服务」** 自动生成本机独立的 `secret.key`，再点 **「复制 MCP 地址」** 粘贴到 Gemini 网页端 `</> Developer Mode`（Streamable HTTP）保存即可。
 
-> **重要**：首次使用及配置 Python 本地运行、多目录权限、超时限制与防踩坑说明，请阅读 [注意事项与避坑指南.md](注意事项与避坑指南.md)。
+> **详细文档**：
+> - 启动器界面操作、配置弹窗逐项对照与 MCP 8+4 全部工具清单，请看 **[功能与配置说明书.md](功能与配置说明书.md)**。
+> - 网页端激活/刷新规则、Python 执行与超时限制、审批与防踩坑指南，请看 **[注意事项与避坑指南.md](注意事项与避坑指南.md)**。
 
 ---
 
@@ -60,6 +62,7 @@ powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
 ├── main.py                      # 入口（高 DPI、单实例唤醒、AppUserModelID）
 ├── build_exe.ps1                # PyInstaller 精简单文件打包脚本
 ├── requirements.txt             # 依赖清单（PySide6-Essentials）
+├── 功能与配置说明书.md          # 启动器界面、配置弹窗逐项与 MCP 12 工具全解
 ├── 注意事项与避坑指南.md        # 权限、Python 执行/超时、审批与常见故障排查
 ├── launcher/
 │   ├── models.py                # 配置与实时状态数据模型
