@@ -1,0 +1,21 @@
+# Local runtime & personal configuration (never commit personal paths or secrets)
+config.json
+*.key
+secret.key
+.runtime/
+
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller build artifacts & packaged release bundles
+build/
+dist/
+assets/
+GemLatch启动器_便携分享版/
+*.zip
+*.spec
+*.log
