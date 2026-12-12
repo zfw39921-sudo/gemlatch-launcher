@@ -24,12 +24,14 @@
 
 ## 直接下载便携版（推荐）
 
-前往本仓库右侧 **[Releases](../../releases/latest)** 下载 **`GemLatch-Launcher-v1.0.0-Windows-Portable.zip`**（约 50 MB，内置启动器 exe 与干净的 `gemlatch v0.6.5` 内核，**无需安装 Python**）：
+前往本仓库右侧 **[Releases](../../releases/latest)** 下载最新的 **`GemLatch-Launcher-Windows-Portable.zip`**（约 50 MB，内置启动器 exe 与干净的 `gemlatch v0.6.5` 内核及 Python 执行预设，**无需安装 Python**）：
 
 1. 解压压缩包到任意固定目录，双击运行 `GemLatch启动器.exe`。
-2. 点右上角 **「配置」**，填入你的 Cloudflare Tunnel 公网固定域名（例如 `https://mcp.yourdomain.com`，隧道指向 `http://127.0.0.1:3006`）。
-3. 点 **「+ 添加文件夹」** 选择需要交由 Gemini 访问的项目目录。
+2. 点右上角 **「配置」**，填入你的 Cloudflare Tunnel 公网固定域名（例如 `https://mcp.yourdomain.com`，隧道指向 `http://127.0.0.1:3006`）；如需让 Gemini 运行超过 18 秒的长耗时 Python 计算/绘图脚本，可同步勾选 `--enable-shell-exec`。
+3. 点 **「+ 添加文件夹」** 选择需要交由 Gemini 访问的项目目录（勾选 **「协同读写」** 即自动开放多目录读写）。
 4. 点 **「启动服务」** 自动生成本机独立的 `secret.key`，再点 **「复制 MCP 地址」** 粘贴到 Gemini 网页端 `</> Developer Mode`（Streamable HTTP）保存即可。
+
+> **重要**：首次使用及配置 Python 本地运行、多目录权限、超时限制与防踩坑说明，请阅读 [注意事项与避坑指南.md](注意事项与避坑指南.md)。
 
 ---
 
@@ -58,6 +60,7 @@ powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
 ├── main.py                      # 入口（高 DPI、单实例唤醒、AppUserModelID）
 ├── build_exe.ps1                # PyInstaller 精简单文件打包脚本
 ├── requirements.txt             # 依赖清单（PySide6-Essentials）
+├── 注意事项与避坑指南.md        # 权限、Python 执行/超时、审批与常见故障排查
 ├── launcher/
 │   ├── models.py                # 配置与实时状态数据模型
 │   ├── config_store.py          # config.json 原子读写与便携路径自动探测
